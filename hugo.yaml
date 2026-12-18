@@ -27,8 +27,8 @@ params:
   defaultTheme: dark
   disableThemeToggle: true
 
-  # Post page extras: date + reading time only.
-  ShowReadingTime: true
+  # Post page extras: date only.
+  ShowReadingTime: false
   ShowWordCount: false
   hideAuthor: true
   ShowBreadCrumbs: false
@@ -48,6 +48,17 @@ params:
     Title: "Hi, I'm Your Name"
     Content: >
       A short one- or two-line intro about who you are and what you write about.
+
+  # Contact icons, shown on the right of the footer.
+  socialIcons:
+    - name: github
+      title: GitHub
+      url: "https://github.com/username"
+    - name: email
+      url: "mailto:you@example.com"
+    - name: linkedin
+      title: LinkedIn
+      url: "https://www.linkedin.com/in/username"
 
   assets:
     disableHLJS: true

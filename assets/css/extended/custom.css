@@ -1,6 +1,8 @@
-/* Monokai background for code blocks */
-:root {
-  --code-block-bg: #272822;
+/* Colors. Same selector as PaperMod's dark theme so these win. */
+:root[data-theme="dark"] {
+  --theme: #141414;          /* page background */
+  --primary: #ebebeb;        /* headings, titles, nav */
+  --code-block-bg: #272822;  /* Monokai code blocks */
 }
 
 /* ---------- Post lists (home + /posts/) ---------- */
@@ -123,4 +125,59 @@
   :root {
     --gap: 22px;
   }
+}
+
+/* Inline math: same size as text, and scripts/limits (e.g. sums) must not
+   grow the line height. Display math ($$) is left alone. */
+.md-content .katex {
+  font-size: 1em;
+}
+
+.md-content :not(.katex-display) > .katex,
+.md-content :not(.katex-display) > .katex * {
+  line-height: 0;
+}
+
+/* ---------- Footer: copyright left, contact icons right ---------- */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: start;
+}
+
+.footer .social-icons a {
+  padding: 6px;
+  text-decoration: none;
+}
+
+.footer .social-icons a:last-child {
+  padding-inline-end: 0;
+}
+
+.footer .social-icons a svg {
+  height: 18px;
+  width: 18px;
+}
+
+/* ---------- Footer placement ----------
+   Short page: footer at the bottom of the viewport.
+   Long page: footer right after the content (not sticky).
+   dvh = the actually visible height on mobile (excludes browser toolbars). */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.header,
+.main,
+.footer {
+  width: 100%;
+}
+
+.main {
+  flex: 1 0 auto;
+  min-height: 0;
 }
