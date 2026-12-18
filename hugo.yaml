@@ -1,0 +1,85 @@
+# TODO: replace with your real URL, e.g. https://<username>.github.io/
+# (The GitHub Actions workflow overrides this at build time.)
+baseURL: "https://username.github.io/"
+locale: en-US
+title: "Your Name"
+copyright: "© Your Name"
+theme: PaperMod
+
+enableRobotsTXT: true
+enableEmoji: true
+
+# No tags/categories pages.
+disableKinds:
+  - taxonomy
+  - term
+
+pagination:
+  pagerSize: 10
+
+params:
+  env: production
+  description: "Personal blog of Your Name."
+  author: "Your Name"
+  DateFormat: "Jan 2, 2006"
+
+  # Dark only, no toggle.
+  defaultTheme: dark
+  disableThemeToggle: true
+
+  # Post page extras: date + reading time only.
+  ShowReadingTime: true
+  ShowWordCount: false
+  hideAuthor: true
+  ShowBreadCrumbs: false
+  ShowShareButtons: false
+  ShowPostNavLinks: false
+  ShowToc: false
+  ShowRssButtonInSectionTermList: false
+  ShowCodeCopyButtons: true
+  comments: false
+  disableSpecial1stPost: true
+
+  # How many recent posts appear on the home page.
+  homeRecentPosts: 5
+
+  # Home page intro.
+  homeInfoParams:
+    Title: "Hi, I'm Your Name"
+    Content: >
+      A short one- or two-line intro about who you are and what you write about.
+
+  assets:
+    disableHLJS: true
+
+menu:
+  main:
+    - identifier: posts
+      name: Posts
+      url: /posts/
+      weight: 10
+    - identifier: projects
+      name: Projects
+      url: /projects/
+      weight: 20
+    - identifier: about
+      name: About
+      url: /about/
+      weight: 30
+
+markup:
+  highlight:
+    noClasses: false   # use the Monokai CSS in assets/css/includes/chroma-styles.css
+    codeFences: true
+    guessSyntax: false
+  goldmark:
+    extensions:
+      passthrough:
+        enable: true
+        delimiters:
+          inline:
+            - ["$", "$"]
+          block:
+            - ["$$", "$$"]
+    renderer:
+      unsafe: false

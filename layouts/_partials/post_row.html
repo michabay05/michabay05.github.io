@@ -1,0 +1,15 @@
+{{- /* One row in a post list: title, subtitle (front matter `description`), date. */ -}}
+<article class="post-row">
+  <a class="post-row-link" href="{{ .RelPermalink }}">
+    <h3 class="post-row-title">
+      {{- .Title | markdownify }}
+      {{- if .Draft }}<span class="post-row-draft">draft</span>{{ end -}}
+    </h3>
+    {{- with .Description }}
+    <p class="post-row-subtitle">{{ . | markdownify }}</p>
+    {{- end }}
+    <time class="post-row-date" datetime="{{ .Date.Format "2006-01-02" }}">
+      {{- .Date | time.Format (default ":date_long" site.Params.DateFormat) -}}
+    </time>
+  </a>
+</article>

@@ -1,0 +1,8 @@
+{{- /* KaTeX stylesheet, only on pages that contain math.
+       Touch .Content first so the passthrough hook has run and set "hasMath". */ -}}
+{{- if .IsPage }}
+  {{- $_ := .Content }}
+  {{- if .Store.Get "hasMath" }}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" crossorigin="anonymous">
+  {{- end }}
+{{- end }}

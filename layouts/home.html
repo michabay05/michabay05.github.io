@@ -1,0 +1,14 @@
+{{- define "main" }}
+{{- partial "home_info.html" . }}
+
+{{- $posts := where site.RegularPages "Section" "posts" }}
+{{- with first (site.Params.homeRecentPosts | default 5) $posts.ByDate.Reverse }}
+<section class="post-list">
+  <h2 class="post-list-heading">Recent posts</h2>
+  {{- range . }}
+  {{- partial "post_row.html" . }}
+  {{- end }}
+  <p class="post-list-more"><a href="{{ "posts/" | relURL }}">All posts →</a></p>
+</section>
+{{- end }}
+{{- end }}
