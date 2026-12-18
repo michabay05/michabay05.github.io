@@ -3,6 +3,50 @@
   --theme: #141414;          /* page background */
   --primary: #ebebeb;        /* headings, titles, nav */
   --code-block-bg: #272822;  /* Monokai code blocks */
+  --accent: #8fb0ea;         /* soft blue: links in text, quote bar */
+}
+
+/* ---------- Accent (third site color) ---------- */
+.md-content a:not(.anchor),                 /* links in text, footnote refs */
+.post-row-title,                            /* post titles in lists */
+.post-title {                               /* title on a post page */
+  color: var(--accent);
+}
+
+.md-content blockquote {                    /* quote / aside bar */
+  border-inline-start: 2px solid var(--accent);
+}
+
+/* ---------- Type: serif for reading, sans for metadata ----------
+   System fonts only (no downloads). Nav, dates, labels, footer stay sans. */
+:root {
+  /* modernfontstacks.com "Old Style" */
+  --font-serif: "Iowan Old Style", "Palatino Linotype", "URW Palladio L", P052, serif;
+}
+
+.md-content,                  /* post / page body text */
+.post-title,                  /* post page title */
+.page-header h1,              /* Posts / Projects page titles */
+.home-info h1,                /* home intro heading */
+.post-row-title,              /* post titles in lists */
+.post-row-subtitle,           /* subtitles in lists */
+.post-description {           /* subtitle on post page */
+  font-family: var(--font-serif);
+}
+
+/* ---------- Muted post header ---------- */
+.post-header .post-description {
+  margin-top: 12px;
+  font-size: 1.1rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--secondary);
+}
+
+.post-header .post-meta {
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--secondary);
 }
 
 /* ---------- Post lists (home + /posts/) ---------- */
@@ -10,10 +54,6 @@
   font-size: 1.1rem;
   color: var(--secondary);
   margin: 32px 0 8px;
-}
-
-.post-row {
-  border-bottom: 1px solid var(--border);
 }
 
 .post-row-link {
@@ -24,7 +64,6 @@
 .post-row-title {
   font-size: 1.15rem;
   font-weight: 600;
-  color: var(--primary);
   line-height: 1.4;
 }
 
@@ -79,7 +118,6 @@
 
 .project {
   padding: 12px 0;
-  border-bottom: 1px solid var(--border);
   line-height: 1.6;
 }
 
@@ -127,15 +165,9 @@
   }
 }
 
-/* Inline math: same size as text, and scripts/limits (e.g. sums) must not
-   grow the line height. Display math ($$) is left alone. */
+/* Math: same size as surrounding text (KaTeX default is 1.21em). */
 .md-content .katex {
   font-size: 1em;
-}
-
-.md-content :not(.katex-display) > .katex,
-.md-content :not(.katex-display) > .katex * {
-  line-height: 0;
 }
 
 /* ---------- Footer: copyright left, contact icons right ---------- */
