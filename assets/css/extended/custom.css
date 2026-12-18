@@ -4,8 +4,7 @@
 }
 
 /* ---------- Post lists (home + /posts/) ---------- */
-.post-list-heading,
-.post-year-header {
+.post-list-heading {
   font-size: 1.1rem;
   color: var(--secondary);
   margin: 32px 0 8px;
@@ -117,4 +116,11 @@
 .first-entry.home-info {
   min-height: auto;
   margin: 24px 0 8px;
+}
+
+/* ---------- Mobile: more side padding (PaperMod default is 14px) ---------- */
+@media screen and (max-width: 768px) {
+  :root {
+    --gap: 22px;
+  }
 }
