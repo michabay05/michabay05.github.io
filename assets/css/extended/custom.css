@@ -1,5 +1,5 @@
-/* Colors. Same selector as PaperMod's dark theme so these win. */
-:root[data-theme="dark"] {
+/* Colors. Loaded after base.css, so these win. */
+:root {
   --theme: #141414;          /* page background */
   --primary: #ebebeb;        /* headings, titles, nav */
   --code-block-bg: #272822;  /* Monokai code blocks */

@@ -1,0 +1,18 @@
+<header class="header">
+    <nav class="header-nav">
+        <div class="logo">
+            <a href="{{ "" | absLangURL }}" accesskey="h" title="{{ site.Title }} (Alt + H)">{{ site.Title }}</a>
+        </div>
+        {{- $here := .Permalink }}
+        <ul id="menu" class="menu">
+            {{- range site.Menus.main }}
+            {{- $url := .URL | absLangURL }}
+            <li>
+                <a href="{{ $url }}" title="{{ .Title | default .Name }}">
+                    <span{{ if eq $url $here }} class="active"{{ end }}>{{ .Name }}</span>
+                </a>
+            </li>
+            {{- end }}
+        </ul>
+    </nav>
+</header>
