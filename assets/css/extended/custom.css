@@ -3,7 +3,8 @@
   --theme: #141414;          /* page background */
   --primary: #ebebeb;        /* headings, titles, nav */
   --code-block-bg: #272822;  /* Monokai code blocks */
-  --accent: #8fb0ea;         /* soft blue: links in text, quote bar */
+  --accent: #88f065;         /* soft blue: links in text, quote bar */
+  /* --accent: #8fb0ea;         soft blue: links in text, quote bar */
 }
 
 /* ---------- Accent (third site color) ---------- */
@@ -18,10 +19,49 @@
 }
 
 /* ---------- Type: serif for reading, sans for metadata ----------
-   System fonts only (no downloads). Nav, dates, labels, footer stay sans. */
+   Source Serif 4, self-hosted in static/fonts/ (SIL OFL, see OFL.txt there).
+   Variable font: weights 400-700, optical size adjusts to font size on its own.
+   Split into latin / latin-ext; the browser fetches a file only if the page uses
+   characters in its unicode-range. Nav, dates, labels, footer stay sans. */
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../../fonts/source-serif-4-roman-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../../fonts/source-serif-4-roman-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../../fonts/source-serif-4-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../../fonts/source-serif-4-italic-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
 :root {
-  /* modernfontstacks.com "Old Style" */
-  --font-serif: "Iowan Old Style", "Palatino Linotype", "URW Palladio L", P052, serif;
+  /* Fallbacks: modernfontstacks.com "Old Style" */
+  --font-serif: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", "URW Palladio L", P052, serif;
 }
 
 .md-content,                  /* post / page body text */
@@ -36,16 +76,15 @@
 
 /* ---------- Muted post header ---------- */
 .post-header .post-description {
-  margin-top: 12px;
+  margin-top: 0px;
   font-size: 1.1rem;
   font-style: italic;
-  line-height: 1.5;
   color: var(--secondary);
 }
 
 .post-header .post-meta {
-  margin-top: 16px;
-  font-size: 13px;
+  margin-top: 0;
+  font-size: 0.8em;
   color: var(--secondary);
 }
 
@@ -54,6 +93,8 @@
   font-size: 1.1rem;
   color: var(--secondary);
   margin: 32px 0 8px;
+  padding-bottom: .3em;
+  border-bottom: solid 1px gray;
 }
 
 .post-row-link {
@@ -107,6 +148,10 @@
 
 .post-list-more a:hover {
   color: var(--primary);
+}
+
+.post-content h3 {
+  margin-block: 1.25em 0.4em;
 }
 
 /* ---------- Projects ---------- */
@@ -212,4 +257,8 @@ body {
 .main {
   flex: 1 0 auto;
   min-height: 0;
+}
+
+.katex-display {
+  font-size: 1.3em;
 }
