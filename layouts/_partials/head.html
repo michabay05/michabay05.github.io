@@ -1,0 +1,30 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- if hugo.IsProduction | and (ne .Params.robotsNoIndex true) }}
+<meta name="robots" content="index, follow">
+{{- else }}
+<meta name="robots" content="noindex, nofollow">
+{{- end }}
+<title>{{ if and (not .IsHome) .Title }}{{ .Title }} | {{ end }}{{ site.Title }}</title>
+<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ if or .IsPage .IsSection }}{{ .Summary | plainify | default (printf "%s - %s" .Title site.Title) }}{{ else }}{{ site.Params.description }}{{ end }}{{ end }}">
+<meta name="author" content="{{ site.Params.author }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta name="theme-color" content="#141414">
+<link rel="icon" href="{{ "favicon.ico" | absURL }}">
+
+{{- /* Order matters: base, then syntax colors, then site tweaks. */}}
+{{- $css := slice
+    (resources.Get "css/base.css")
+    (resources.Get "css/includes/chroma-styles.css")
+    (resources.Get "css/extended/custom.css")
+    | resources.Concat "assets/css/stylesheet.css" | resources.Minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous">
+
+{{- range .AlternativeOutputFormats }}
+<link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink | safeURL }}" title="{{ site.Title }}">
+{{- end }}
+<noscript><style>.top-link { display: none; }</style></noscript>
+
+{{- partial "extend_head.html" . }}
+{{- partial "opengraph.html" . }}
+{{- partial "twitter_cards.html" . }}

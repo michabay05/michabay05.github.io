@@ -1,6 +1,6 @@
 ---
 title: Perfect Motion Design Software?
-description: Non-traditional way of implementing an engine
+description: Inspired by manim and motioncanvas
 date: 2026-12-22
 draft: false
 ---

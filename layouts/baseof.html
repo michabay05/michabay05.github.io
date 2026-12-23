@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language }}" dir="auto">
+
+<head>
+    {{- partial "head.html" . }}
+</head>
+
+<body{{ if ne .Kind "page" }} class="list"{{ end }} id="top">
+    {{ partialCached "header.html" . .Page -}}
+    <main class="main">
+        {{- block "main" . }}{{ end }}
+    </main>
+    {{ partialCached "footer.html" . .Kind (.Param "hideFooter") (.Param "ShowCodeCopyButtons") -}}
+</body>
+
+</html>
