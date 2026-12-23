@@ -1,6 +1,6 @@
 ---
 title: Perfect Motion Design Software?
-description: Non-traditional way of implementing an engine
+description: Inspired by manim and motioncanvas
 date: 2026-12-22
 draft: false
 ---
@@ -8,8 +8,8 @@ My journey into motion design began around four years ago when I found out the f
 
 Then, a couple of years of ago (at that point), Grant released this [video](https://www.youtube.com/watch?v=rbu7Zu5X1zI) where he showed how he made his videos with `manim`. When I saw the video pop-up on my feed, I thought that it would be interesting to get an inside glimpse and nothing more. So I began to watch. As I watched, he said,
 
->[!quote]
->"a different philosophy ... with ... `manim` was \[that\] ... anything can transform into anything" -- [Source](https://youtu.be/rbu7Zu5X1zI)
+>"a different philosophy ... with ... `manim` was \[that\] ... anything\
+> can transform into anything" -- [Source](https://youtu.be/rbu7Zu5X1zI)
 
 Back then, I continued watching the video and thought no further; but looking back, that single quote has lived rent-free in my head ever since then. The simplicity with which this idea can be expressed, in some sense, undervalues how mind-boggling this idea is. For instance, a circle can morph into the quadratic equation, which can transform into a 3D axes, which can transform into sphere. This simple idea encodes the immense of level of flexibility and granularity offered by programmatic animations. With that said, `manim` is not without its flaws. Here, I hope to outline some set of features and implementations for the perfect motion design software.
 
