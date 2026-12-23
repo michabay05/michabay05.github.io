@@ -263,6 +263,27 @@ body {
   font-size: 1.3em;
 }
 
+.highlight + p > em:only-child,
+pre + p > em:only-child,
 img + em {
-  color: red;
+  display: block;
+  text-align: center;
+  font-size: 0.95em;
+}
+
+/* Pull each caption up to the thing it describes: shrink the bottom margin of
+   the element right before a caption (:has() looks ahead to the next sibling). */
+.md-content .highlight:has(+ p > em:only-child),
+.md-content pre:has(+ p > em:only-child),
+.md-content img:has(+ em) {
+  margin-bottom: 0.5rem;
+}
+
+blockquote {
+  text-align: center;
+}
+
+/* Inline code block */
+.md-content :not(pre) > code {
+  padding: 0 0.3em;
 }
