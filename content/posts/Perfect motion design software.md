@@ -1,0 +1,59 @@
+---
+title: Perfect Motion Design Software?
+description: Non-traditional way of implementing an engine
+date: 2026-12-22
+draft: false
+---
+My journey into motion design began around four years ago when I found out the fantastic YouTube channel, [3Blue1Brown (3b1b)](https://www.youtube.com/@3blue1brown). I loved the way in which Grant Sanderson (creator behind 3b1b) not only explained math topics but also visualized those topics. As some other point in time, I will most likely detail how his thoughts and videos changed my perspective on how explanations should be done (a topic that is even more relevant in the age of AI). Out of curiosity, I searched for tools I could use to learn more about creating animations, similar to his. Motion graphics, as I quite shortly found out, is a whole field of its own with several tools out there. Right along side those, I found that Grant had made an open-source custom python-based animation engine called [`manim`](https://github.com/3b1b/manim). To say, I was excited is an understatement. By that point, programming had been a recently developed passion of mine. So, finding something like `manim` that combined my interests (videos, math, programming) seemed to have unlocked a whole new area for me to explore. Excited, I downloaded `manim` and started creating animations. **Doing so, I found the process of describing my animations to be very intuitive.** Soon, I was creating non-trivial animations with relative ease. I remember making one about the definition of integration via Riemann sums, a topic that lends itself well to a visual introduction, to be quite satisfying. Over time, I would watch more of his videos and search online in hopes of finding out about more of `manim`'s features. In my search, I found a lot of interesting ideas and approach to visualization, most notably the `Transform` animation. 
+
+Then, a couple of years of ago (at that point), Grant released this [video](https://www.youtube.com/watch?v=rbu7Zu5X1zI) where he showed how he made his videos with `manim`. When I saw the video pop-up on my feed, I thought that it would be interesting to get an inside glimpse and nothing more. So I began to watch. As I watched, he said,
+
+>[!quote]
+>"a different philosophy ... with ... `manim` was \[that\] ... anything can transform into anything" -- [Source](https://youtu.be/rbu7Zu5X1zI)
+
+Back then, I continued watching the video and thought no further; but looking back, that single quote has lived rent-free in my head ever since then. The simplicity with which this idea can be expressed, in some sense, undervalues how mind-boggling this idea is. For instance, a circle can morph into the quadratic equation, which can transform into a 3D axes, which can transform into sphere. This simple idea encodes the immense of level of flexibility and granularity offered by programmatic animations. With that said, `manim` is not without its flaws. Here, I hope to outline some set of features and implementations for the perfect motion design software.
+
+## Animations as Code
+Looking at the status quo, there are many several motion design software (such After Effects, DaVinci Resolve, Blender) with builtin animation presets and capabilities. Often such kinds of software describe animations via keyframes to produce some form of designs and/or animations. Although I have not spent an enormous amount of time creating visualizations with this kind of software, I can only imagine the difficulty one will undoubtedly face as the graphics grows larger and more complex. As more objects enter the scene and more properties need to be animated over a somewhat longer duration, managing the complexity necessarily interrupts the workflow and requires extra mental effort from the animator to manage the complexity. The mess of wires overlapping on top of one another is an inherent part of creating large animations. 
+
+![[Pasted image 20261220194608.png]]
+*Exaggerated illustration (but the point still stands) -- [Image Source](https://www.behance.net/gallery/32408913/The-Candy-Canes-Factory/modules/206037263)*
+
+By expressing animations in textual form, the complexity does not necessarily disappear but only changes shape, which I'd argue far easier to grapple with. Animations can be expressed in an imperative manner with the specific implementation details abstracted away. While it's possible to introduce some level of hierarchies for a keyframe-based GUI animator, it only adds to the existing mental effort to create and maintain. Using code also bring its own benefits beyond better complexity management. Given that programming languages have existed for a quite a long time at this point, using code as a means to describe animations allows one to take advantage of the expansive toolset and libraries available, which includes but is not limited to type checking, optimization, and debuggers. Furthermore, the effort required to maintain a given animation is as the number of elements grows *does not* grow in proportion. A great example of this is `manim`. The example below illustrates the minimal mental effort required to manage as the number of objects in a given scene increases. (NOTE: The example below works with `manimce`)
+
+```python
+from manim import *
+
+class CircleExample(Scene):
+	def construct(self):
+		n = 20 # can be any integer
+		group = Group(*[Circle() for i in range(n)]).arrange(buff=1)
+		self.play(*(Create(c) for c in group), run_time=2)
+```
+*Increasing `n` does not necessarily increase maintenance effort*
+
+## Variables at runtime
+While code-based description of animations is great, it often leaves much to be desired in the design aspect of things. Given the subjective nature of this, one's ability in achieving an immersive, interesting result is constrained by having to write text. While this could feasibly work, the process of design the look and feel through a graphical UI is far more intuitive to humans. So, does that mean one has to settle for less by either solely sticking to either using a GUI or code? Based on the previous question was formatted, I assume one can gather that that is not necessarily the case. I argue that one can attain the best of both worlds without having to make major concessions. To that end, the question becomes: *Can the description of an animation be detached design process?* (Spoiler: Yes.)
+
+Initially, this idea of separating the animation from the design process felt counterintuitive to me. To create an animation, one, at the very least, needs the following:
+- An object (or group of objects)
+- A property to animate
+- Starting property value
+- Ending property value
+- Interpolation function
+- Animation Duration
+
+Determining the right value (or set of values) for all these parameters falls under the design process so, I assumed, it logically flows the animation description must be inextricably linked to the design process. This, however, is not necessarily the case. The noteworthy insight here can be deduced by understanding what exactly the description of an animation entails. At a fundamental level, an *animation* is another words for transition. Its description merely informs how the initial state (or set of states) should be changed to some final state (or set of states) over a specified period of time. Therefore, the description of the *transition* does not require knowledge of the current and target states. Using placeholder states while describing is just as valid as using actual values. Thus, detaching the *transition* (aka. animation) descriptions from the design process just means using placeholders. By structuring things in this way, one can aptly take advantage of the benefits of a programmatic description while leaving himself/herself enough flexibility to be creative in the design process. So, how would this restructuring change the programmatic description? In other words, what does it mean to have *placeholders* in code?
+
+```
+fade(rv("circle"), 20%, 100%, rv("duration"));
+```
+*Pseudo-code with placeholders for the object and animation duration*
+
+As you might guess the section's title and pseudo-code above, the idea of placeholders can be injected into the code through the use of runtime variables (shortened to `rv` in the snippet above). All this means is that the code will have initially have a *yet-to-be-defined* value; as this software encounters this, it either stops and requests the designer to input an actual value or inserts a plausible default value. For instance, something like a cube with a magenta-black checkered design could be for the `circle` placeholder as a temporary default value. An important note is that the *yet-to-be-defined* placeholder does not need to have its value determined before the animation starts playing; instead, this software should ignore it until it reaches the moment in the animation where the value is required (runtime variables are lazily evaluated). To make the process of design even better, having the properties of all the objects (such as their transform, material, etc) can be exposed to the designer via the GUI. For instance, if the code creates a sphere at the center of world (0, 0, 0) with a certain default color, the designer should be able to experiment with different colors to see what feels right. An important note to make here is that the programmatic description should always be treated as the source of truth. Any changes made to the properties of an object are considered ephemeral. If the designer wants the experimental changes to be made real, then they need to put those values into code. Maintaining two sources of truth add an extra layer of complexity (like comparison and synchronization) that is just not necessary.
+
+## Audio Sync
+After generating the animated video, the last step before finalizing the video is to overlay the animated video with the pre-recorded script. For some reason, I found this process to be tedious and annoying. After recording my script and making my first somewhat longer animated sequence using `manim`, I uploaded my audio track and animated sequence to a video editor. With the intial video and audio configuration out of the way, I began synchronizing the audio track along with the video. This process took me hours (not the hyperbolic sense but in the literal one) to sync the two. As I went through this process, I couldn't stop but wonder why I had to go through this annoying step. My process follows three simple steps in this exact order: recorded myself reading the script, make the visualizations, sync the audio track and visualizations. When making the visualizations, I had all the context necessary because I make the visualizations with my script in hand. So, I know when I want to pause, when I need to speed up, etc. However, after I rendered the video, I need to re-invent the timing information with which I can sync up the audio track and rendered visualization. This need to re-invent the timing info made the syncing process unbearable. To that end, this software should have a builtin way where an audio track can be uploaded and all the smaller animated segments can be resized to match up with the underlying audio track. After the video is rendered from this software, then I can plug the resulting video into a video editor and make final improvements such as adding a low-volume background music.
+
+## Conclusion
+As of right now, such a software just does not exist; the best I can get is a crude approximation of this. This article has mostly been a big *what-if* I could will this hypothetical software into existence. If you decide to make a program that does what described here, please reach out to me.
